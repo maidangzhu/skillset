@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    @apply font-sans text-ink-900 dark:text-ink-100 antialiased;
+    background: #fafafa;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+  }
+  html.dark body {
+    background: #0b0b0c;
+  }
+  .drag-region {
+    -webkit-app-region: drag;
+  }
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-[12.5px] font-medium transition-colors no-drag disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-ink-900 text-white hover:bg-ink-800 dark:bg-ink-100 dark:text-ink-900 dark:hover:bg-white;
+  }
+  .btn-ghost {
+    @apply btn text-ink-600 hover:bg-ink-100 hover:text-ink-900 dark:text-ink-400 dark:hover:bg-ink-800 dark:hover:text-ink-100;
+  }
+  .btn-accent {
+    @apply btn bg-accent text-white hover:opacity-90;
+  }
+  .btn-danger {
+    @apply btn bg-rose-600 text-white hover:bg-rose-500;
+  }
+  .input {
+    @apply w-full rounded-md border border-ink-200 bg-white px-2.5 py-1.5 text-[12.5px] outline-none placeholder:text-ink-400 focus:border-ink-400 focus:ring-2 focus:ring-ink-200/50 dark:border-ink-700 dark:bg-ink-900 dark:placeholder:text-ink-500 dark:focus:border-ink-500 dark:focus:ring-ink-700/50;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-ink-200 bg-white px-2 py-0.5 text-[10.5px] font-medium uppercase tracking-wide text-ink-500 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-400;
+  }
+  .panel {
+    @apply bg-white dark:bg-ink-900 border-ink-200 dark:border-ink-800;
+  }
+  .muted {
+    @apply text-ink-500 dark:text-ink-400;
+  }
+  .divider {
+    @apply border-ink-200 dark:border-ink-800;
+  }
+}
+
+/* Markdown preview styling */
+.md {
+  @apply text-[14.5px] leading-[1.7] text-ink-800 dark:text-ink-200;
+}
+.md h1 { @apply text-[26px] font-semibold tracking-tight text-ink-900 dark:text-ink-50 mt-2 mb-4; }
+.md h2 { @apply text-[20px] font-semibold tracking-tight text-ink-900 dark:text-ink-50 mt-8 mb-3 pb-2 border-b border-ink-100 dark:border-ink-800; }
+.md h3 { @apply text-[16.5px] font-semibold tracking-tight text-ink-900 dark:text-ink-50 mt-6 mb-2; }
+.md p { @apply my-3; }
+.md a { @apply text-accent underline decoration-accent/30 underline-offset-2 hover:decoration-accent; }
+.md ul { @apply list-disc pl-6 my-3 space-y-1.5; }
+.md ol { @apply list-decimal pl-6 my-3 space-y-1.5; }
+.md blockquote { @apply border-l-2 border-ink-200 dark:border-ink-700 pl-4 my-4 text-ink-600 dark:text-ink-400 italic; }
+.md code { @apply rounded bg-ink-100 dark:bg-ink-800 px-1.5 py-0.5 font-mono text-[12.5px] text-ink-800 dark:text-ink-200; }
+.md pre { @apply rounded-lg bg-ink-900 dark:bg-black p-4 my-4 overflow-x-auto; }
+.md pre code { @apply bg-transparent p-0 text-[13px] text-ink-50; }
+.md table { @apply w-full border-collapse my-4 text-[13.5px]; }
+.md th, .md td { @apply border border-ink-200 dark:border-ink-700 px-3 py-2 text-left; }
+.md th { @apply bg-ink-50 dark:bg-ink-800/60 font-semibold; }
+.md hr { @apply border-ink-200 dark:border-ink-800 my-6; }
+.md strong { @apply font-semibold text-ink-900 dark:text-ink-50; }
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.22);
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* highlight.js minimal theme (injected via rehype-highlight) */
+.hljs { color: #e4e4e7; }
+.hljs-comment, .hljs-quote { color: #71717a; font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in { color: #a5b4fc; }
+.hljs-string, .hljs-attr { color: #86efac; }
+.hljs-number, .hljs-literal { color: #fcd34d; }
+.hljs-title, .hljs-name, .hljs-section { color: #f0abfc; }
+.hljs-tag, .hljs-meta { color: #fca5a5; }
+
+/* textarea */
+.editor-textarea {
+  font-family: 'SF Mono', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  tab-size: 2;
+  @apply text-ink-900 dark:text-ink-100 bg-white dark:bg-ink-900;
+}
