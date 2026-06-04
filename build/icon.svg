@@ -1,0 +1,40 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#4338ca"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Indigo gradient background -->
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+
+  <!-- Subtle background sparkles -->
+  <g fill="#ffffff" opacity="0.18">
+    <circle cx="160" cy="160" r="8"/>
+    <circle cx="880" cy="180" r="5"/>
+    <circle cx="200" cy="860" r="6"/>
+    <circle cx="860" cy="850" r="7"/>
+    <circle cx="500" cy="100" r="4"/>
+    <circle cx="120" cy="500" r="5"/>
+    <circle cx="900" cy="500" r="4"/>
+  </g>
+
+  <!-- Stack of 3 cards (skills) -->
+  <rect x="220" y="540" width="600" height="200" rx="28" fill="#a5b4fc" opacity="0.45"/>
+  <rect x="200" y="400" width="640" height="200" rx="28" fill="#c7d2fe" opacity="0.8"/>
+  <rect x="180" y="260" width="680" height="220" rx="32" fill="#ffffff"/>
+
+  <!-- Content on front card -->
+  <circle cx="252" cy="346" r="24" fill="#6366f1"/>
+  <rect x="298" y="324" width="200" height="18" rx="9" fill="#cbd5e1"/>
+  <rect x="298" y="358" width="320" height="14" rx="7" fill="#e2e8f0"/>
+  <rect x="222" y="406" width="560" height="12" rx="6" fill="#e2e8f0"/>
+  <rect x="222" y="436" width="480" height="12" rx="6" fill="#e2e8f0"/>
+
+  <!-- Spark on top right of front card -->
+  <g transform="translate(770, 296)">
+    <path d="M 0 -42 L 9 -9 L 42 0 L 9 9 L 0 42 L -9 9 L -42 0 L -9 -9 Z" fill="#fbbf24"/>
+    <circle cx="0" cy="0" r="6" fill="#fef3c7"/>
+  </g>
+</svg>

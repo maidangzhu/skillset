@@ -9,6 +9,7 @@ import {
   GlobeIcon,
   MoonIcon,
   PlusIcon,
+  RefreshIcon,
   SunIcon,
   XIcon
 } from './icons'
@@ -81,6 +82,14 @@ export default function TopBar(props: Props) {
 
         <div className="mx-1 h-5 w-px bg-ink-200 dark:bg-ink-800" />
 
+        <button
+          onClick={props.onRefresh}
+          className="btn-ghost"
+          title={t('common.refresh')}
+        >
+          <RefreshIcon />
+          {t('common.refresh')}
+        </button>
         <button onClick={props.onInstall} className="btn-ghost" title={t('common.install')}>
           <DownloadIcon />
           {t('common.install')}

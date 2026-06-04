@@ -1,6 +1,10 @@
 node_modules
 out
 dist
+release
 .DS_Store
 *.log
 *.tsbuildinfo
+
+# Personal learning / scratch notes (never committed)
+notes/
